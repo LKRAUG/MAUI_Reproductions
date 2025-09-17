@@ -14,11 +14,19 @@
             count++;
 
             if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
+                HiddenButton.Text = $"Clicked {count} time";
             else
-                CounterBtn.Text = $"Clicked {count} times";
+                HiddenButton.Text = $"Clicked {count} times";
+            OverlayGrid.IsVisible = true;
+            SemanticScreenReader.Announce(HiddenButton.Text);
+        }
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+        private Random rnd = new Random();
+        private void Button_Clicked(object sender, EventArgs e)
+        {
+            Color randomColor = Color.FromRgb(rnd.Next(256), rnd.Next(256), rnd.Next(256));
+            BaseGrid.BackgroundColor = randomColor;
+            OverlayGrid.IsVisible = false;
         }
     }
 }
